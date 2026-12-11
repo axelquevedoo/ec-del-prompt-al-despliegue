@@ -144,7 +144,7 @@ Gasto
 ## Limitaciones conocidas
 
 - El bloqueo por intentos fallidos usa la caché en memoria de un solo proceso: se reinicia al reiniciar el servidor y no se comparte entre varios procesos (en producción se usaría Redis o la caché de BD).
-- `runserver` es un servidor de desarrollo. Para un despliegue público harían falta un servidor WSGI (gunicorn, waitress), HTTPS (`DJANGO_HTTPS=True`) y archivos estáticos con `collectstatic`. La aplicación no está desplegada públicamente: la ejecución local cubre el mínimo de la actividad.
+- `runserver` es un servidor de desarrollo. Para un despliegue público harían falta un servidor WSGI (gunicorn, waitress), HTTPS (`DJANGO_HTTPS=True`) y archivos estáticos con `collectstatic`. El despliegue en Render se describe en la sección «Despliegue».
 - No hay registro público de cuentas ni recuperación de contraseña (fuera del alcance; usuarios creados con `crear_demo`).
 - Sin paginación: pensado para el volumen de un usuario individual.
 - SQLite es adecuado para un solo servidor; con varios usuarios concurrentes se cambiaría a PostgreSQL (sólo cambia `DATABASES`).
@@ -176,3 +176,12 @@ El desarrollo se hizo con el agente **Claude Code (Claude, de Anthropic)** traba
 roles (analista, arquitecto, desarrollador, revisor y responsable de pruebas). El
 detalle de prompts, propuestas, correcciones y pruebas está en
 [docs/BITACORA_IA.md](docs/BITACORA_IA.md), y cada incremento quedó en el historial de commits.
+
+## Despliegue (Render)
+
+El repositorio incluye `render.yaml` (Blueprint) y `build.sh`. En Render: **New → Blueprint**,
+elegir este repositorio y escribir `DEMO_PASSWORD_A` y `DEMO_PASSWORD_B` (mín. 10 caracteres).
+Render genera `DJANGO_SECRET_KEY`, activa HTTPS y agrega su dominio a los hosts permitidos.
+Se usa **gunicorn** y **WhiteNoise**. Limitación conocida: en el plan gratuito el disco es
+efímero, por lo que SQLite se recrea (con los usuarios demo) en cada despliegue y tras
+reinicios; es suficiente para la demostración, no para datos reales.

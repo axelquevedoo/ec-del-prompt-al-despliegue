@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: misgastos
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    healthCheckPath: /acceso/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_HTTPS
+        value: "True"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DEMO_PASSWORD_A
+        sync: false
+      - key: DEMO_PASSWORD_B
+        sync: false
