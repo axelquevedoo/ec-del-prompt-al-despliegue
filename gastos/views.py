@@ -6,11 +6,14 @@ Reglas que se cumplen en TODAS las vistas:
   * Gasto.objects.de(request.user): toda consulta se filtra por el propietario.
     Si el ID pertenece a otro usuario se responde 404 (no se revela que existe).
   * Las operaciones que cambian datos sólo aceptan POST con token CSRF.
+  * @never_cache (Cache-Control: no-store): tras cerrar sesión, el botón Atrás del
+    navegador no puede mostrar datos privados guardados en caché.
 """
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from .forms import FiltroForm, GastoForm
@@ -21,6 +24,7 @@ def _gasto_del_usuario(request, pk):
     return get_object_or_404(Gasto.objects.de(request.user), pk=pk)
 
 
+@never_cache
 @login_required
 @require_http_methods(["GET"])
 def lista(request):
@@ -36,6 +40,7 @@ def lista(request):
     })
 
 
+@never_cache
 @login_required
 @require_http_methods(["GET", "POST"])
 def crear(request):
@@ -49,6 +54,7 @@ def crear(request):
     return render(request, "gastos/formulario.html", {"form": form, "titulo": "Nuevo gasto"})
 
 
+@never_cache
 @login_required
 @require_http_methods(["GET", "POST"])
 def editar(request, pk):
@@ -61,6 +67,7 @@ def editar(request, pk):
     return render(request, "gastos/formulario.html", {"form": form, "titulo": "Editar gasto", "gasto": gasto})
 
 
+@never_cache
 @login_required
 @require_http_methods(["GET", "POST"])
 def eliminar(request, pk):

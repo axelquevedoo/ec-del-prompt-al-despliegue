@@ -112,7 +112,7 @@ LOGOUT_REDIRECT_URL = "login"
 # Sesiones guardadas en el servidor (tabla django_session). La cookie sólo lleva
 # un identificador aleatorio; al cerrar sesión el registro se borra.
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
-SESSION_COOKIE_AGE = int(os.environ.get("SESSION_MINUTOS", "30")) * 60  # expiración en el servidor
+SESSION_COOKIE_AGE = int(float(os.environ.get("SESSION_MINUTOS", "30")) * 60)  # expiración en el servidor
 SESSION_SAVE_EVERY_REQUEST = True       # expiración por inactividad (se renueva con cada solicitud)
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_HTTPONLY = True
