@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Mis gastos{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  <div class="encabezado">
+    <h1 style="margin:0">Mis gastos</h1>
+    <a class="btn" href="{% url 'gastos:crear' %}">+ Nuevo gasto</a>
+  </div>
+
+  {% if not hay_gastos %}
+    <div class="vacio">
+      <p><strong>Todavía no tienes gastos registrados.</strong></p>
+      <p>Registra tu primer gasto para empezar a ver en qué se va tu dinero.</p>
+      <a class="btn" href="{% url 'gastos:crear' %}">Registrar mi primer gasto</a>
+    </div>
+  {% else %}
+    <div class="encabezado">
+      <div class="resumen">
+        <span>Registros<br><strong>{{ cantidad }}</strong></span>
+        <span>Total<br><strong>${{ total|floatformat:"2g" }}</strong></span>
+      </div>
+      <form class="filtro" method="get">
+        <div>
+          <label for="{{ filtro.categoria.id_for_label }}">Categoría</label>
+          {{ filtro.categoria }}
+        </div>
+        <button type="submit" class="btn btn-sec">Filtrar</button>
+      </form>
+    </div>
+
+    {% if gastos %}
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>Concepto</th><th class="ocultar-movil">Categoría</th><th class="num">Monto</th><th class="acciones">Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for g in gastos %}
+        <tr>
+          <td>{{ g.fecha|date:"d/m/Y" }}</td>
+          <td>{{ g.concepto }}{% if g.nota %}<div class="nota">{{ g.nota }}</div>{% endif %}</td>
+          <td class="ocultar-movil"><span class="etiqueta">{{ g.get_categoria_display }}</span></td>
+          <td class="num">${{ g.monto|floatformat:"2g" }}</td>
+          <td class="acciones">
+            <a class="btn btn-sec btn-chico" href="{% url 'gastos:editar' g.pk %}">Editar</a>
+            <a class="btn btn-peligro btn-chico" href="{% url 'gastos:eliminar' g.pk %}">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <div class="vacio"><p>No hay gastos en esta categoría.</p>
+        <a class="btn btn-sec" href="{% url 'gastos:lista' %}">Ver todos</a></div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

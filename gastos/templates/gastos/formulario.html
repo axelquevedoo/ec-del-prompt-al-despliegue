@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta" style="max-width:560px">
+  <h1>{{ titulo }}</h1>
+  {% if form.errors %}
+    <div class="alerta alerta-error" role="alert">Revisa los campos marcados.</div>
+  {% endif %}
+  {% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for campo in form %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label|capfirst }}{% if campo.field.required %} *{% endif %}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    {% endfor %}
+    <p class="nota">* Campo obligatorio</p>
+    <div class="fila-botones">
+      <button type="submit" class="btn">Guardar</button>
+      <a class="btn btn-sec" href="{% url 'gastos:lista' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

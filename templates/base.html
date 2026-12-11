@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}MisGastos{% endblock %} · MisGastos</title>
+  <style>
+    :root { --fondo:#f6f7f9; --tarjeta:#fff; --texto:#1f2328; --suave:#5b636d; --borde:#d8dde3;
+            --primario:#1f6feb; --primario-osc:#1958c4; --peligro:#c62828; --ok:#1a7f37; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background:var(--fondo); color:var(--texto); line-height:1.5; }
+    header { background:var(--tarjeta); border-bottom:1px solid var(--borde); }
+    .barra { max-width:960px; margin:0 auto; padding:.75rem 1rem; display:flex; align-items:center; gap:1rem; }
+    .marca { font-weight:700; font-size:1.15rem; color:var(--texto); text-decoration:none; }
+    .barra .usuario { margin-left:auto; color:var(--suave); font-size:.9rem; }
+    main { max-width:960px; margin:1.5rem auto; padding:0 1rem; }
+    .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:10px; padding:1.25rem; }
+    h1 { font-size:1.4rem; margin:0 0 1rem; }
+    .btn { display:inline-block; border:1px solid transparent; border-radius:8px; padding:.5rem .9rem;
+           font-size:.95rem; cursor:pointer; text-decoration:none; background:var(--primario); color:#fff; }
+    .btn:hover { background:var(--primario-osc); }
+    .btn-sec { background:#fff; color:var(--texto); border-color:var(--borde); }
+    .btn-sec:hover { background:#eef1f4; }
+    .btn-peligro { background:var(--peligro); }
+    .btn-peligro:hover { background:#a31f1f; }
+    .btn-chico { padding:.25rem .6rem; font-size:.85rem; }
+    form.en-linea { display:inline; }
+    label { display:block; font-weight:600; margin:.75rem 0 .25rem; }
+    input, select, textarea { width:100%; padding:.5rem .6rem; border:1px solid var(--borde); border-radius:8px;
+                              font:inherit; background:#fff; }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--primario); outline-offset:1px; }
+    .error { color:var(--peligro); font-size:.9rem; margin:.25rem 0 0; }
+    .alerta { border-radius:8px; padding:.6rem .9rem; margin-bottom:1rem; }
+    .alerta-error { background:#fdecea; color:#8a1c1c; border:1px solid #f5c2c0; }
+    .alerta-ok { background:#e6f4ea; color:#14532d; border:1px solid #b7e0c2; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:.55rem .5rem; border-bottom:1px solid var(--borde); vertical-align:top; }
+    th { font-size:.85rem; color:var(--suave); text-transform:uppercase; letter-spacing:.02em; }
+    td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+    .nota { color:var(--suave); font-size:.85rem; white-space:pre-line; }
+    .acciones { white-space:nowrap; text-align:right; }
+    .encabezado { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    .resumen { display:flex; gap:1.5rem; color:var(--suave); }
+    .resumen strong { color:var(--texto); font-size:1.15rem; }
+    .vacio { text-align:center; padding:2.5rem 1rem; color:var(--suave); }
+    .filtro { display:flex; gap:.5rem; align-items:end; }
+    .filtro label { margin:0 0 .25rem; }
+    .acceso { max-width:380px; margin:3rem auto; }
+    .fila-botones { display:flex; gap:.5rem; margin-top:1.25rem; }
+    .etiqueta { display:inline-block; font-size:.8rem; background:#eef1f4; border-radius:999px; padding:.05rem .55rem; }
+    @media (max-width:640px) { .ocultar-movil { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="{% url 'gastos:lista' %}">💸 MisGastos</a>
+      {% if user.is_authenticated %}
+        <span class="usuario">Sesión: <strong>{{ user.get_username }}</strong></span>
+        <form class="en-linea" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sec btn-chico">Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {% for m in messages %}
+      <div class="alerta {% if m.tags == 'error' %}alerta-error{% else %}alerta-ok{% endif %}" role="status">{{ m }}</div>
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

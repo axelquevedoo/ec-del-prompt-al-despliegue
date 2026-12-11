@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar gasto{% endblock %}
+{% block contenido %}
+<div class="tarjeta" style="max-width:560px">
+  <h1>¿Eliminar este gasto?</h1>
+  <p>Vas a eliminar <strong>{{ gasto.concepto }}</strong> por <strong>${{ gasto.monto|floatformat:"2g" }}</strong>
+     del {{ gasto.fecha|date:"d/m/Y" }}. Esta acción no se puede deshacer.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="fila-botones">
+      <button type="submit" class="btn btn-peligro">Sí, eliminar</button>
+      <a class="btn btn-sec" href="{% url 'gastos:lista' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

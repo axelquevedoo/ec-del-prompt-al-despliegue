@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<div class="tarjeta acceso">
+  <h1>Iniciar sesión</h1>
+  {% if form.non_field_errors %}
+    <div class="alerta alerta-error" role="alert">
+      {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+    </div>
+  {% endif %}
+  {% if request.GET.next and not form.errors %}
+    <div class="alerta alerta-error" role="alert">Inicia sesión para continuar.</div>
+  {% endif %}
+  <form method="post" action="{% url 'login' %}" novalidate>
+    {% csrf_token %}
+    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+    {{ form.username }}
+    {% for e in form.username.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+    {{ form.password }}
+    {% for e in form.password.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="fila-botones"><button type="submit" class="btn">Entrar</button></div>
+  </form>
+</div>
+{% endblock %}
