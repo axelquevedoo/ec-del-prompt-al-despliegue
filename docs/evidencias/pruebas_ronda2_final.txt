@@ -1,11 +1,4 @@
-﻿python : Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
-En línea: 1 Carácter: 380
-+ ... env:PYTHONIOENCODING='utf-8'; python manage.py test -v 2 2>&1 | Out-F ...
-+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Creating test d...che=shared')...:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
 Found 39 test(s).
 Operations to perform:
   Synchronize unmigrated apps: messages, staticfiles
@@ -32,22 +25,18 @@ Running migrations:
   Applying auth.0011_update_proxy_permissions... OK
   Applying auth.0012_alter_user_first_name_max_length... OK
   Applying gastos.0001_initial... OK
-test_contrasena_guardada_con_argon2id (gastos.tests.CP1_Credenciales.test_contrasena_guardada_con_argon2id) ... ok
+  Applying sessions.0001_initial...test_contrasena_guardada_con_argon2id (gastos.tests.CP1_Credenciales.test_contrasena_guardada_con_argon2id) ... ok
 test_credenciales_correctas_entran (gastos.tests.CP1_Credenciales.test_credenciales_correctas_entran) ... ok
-test_credenciales_incorrectas_se_rechazan_con_mensaje 
-(gastos.tests.CP1_Credenciales.test_credenciales_incorrectas_se_rechazan_con_mensaje) ... ok
+test_credenciales_incorrectas_se_rechazan_con_mensaje (gastos.tests.CP1_Credenciales.test_credenciales_incorrectas_se_rechazan_con_mensaje) ... ok
 test_usuario_inexistente_mismo_mensaje (gastos.tests.CP1_Credenciales.test_usuario_inexistente_mismo_mensaje) ... ok
 test_post_sin_sesion_no_crea_ni_borra (gastos.tests.CP2_SinSesion.test_post_sin_sesion_no_crea_ni_borra) ... ok
-test_rutas_privadas_redirigen_al_login_sin_datos 
-(gastos.tests.CP2_SinSesion.test_rutas_privadas_redirigen_al_login_sin_datos) ... ok
+test_rutas_privadas_redirigen_al_login_sin_datos (gastos.tests.CP2_SinSesion.test_rutas_privadas_redirigen_al_login_sin_datos) ... ok
 test_crear (gastos.tests.CP3_CRUD.test_crear) ... ok
 test_editar (gastos.tests.CP3_CRUD.test_editar) ... ok
-test_eliminar_pide_confirmacion_y_borra_con_post 
-(gastos.tests.CP3_CRUD.test_eliminar_pide_confirmacion_y_borra_con_post) ... ok
+test_eliminar_pide_confirmacion_y_borra_con_post (gastos.tests.CP3_CRUD.test_eliminar_pide_confirmacion_y_borra_con_post) ... ok
 test_estado_vacio (gastos.tests.CP3_CRUD.test_estado_vacio) ... ok
 test_leer_listado_con_total (gastos.tests.CP3_CRUD.test_leer_listado_con_total) ... ok
-test_propietario_enviado_en_formulario_se_ignora 
-(gastos.tests.CP3_CRUD.test_propietario_enviado_en_formulario_se_ignora) ... ok
+test_propietario_enviado_en_formulario_se_ignora (gastos.tests.CP3_CRUD.test_propietario_enviado_en_formulario_se_ignora) ... ok
 test_datos_en_base_de_datos_con_fechas (gastos.tests.CP4_Persistencia.test_datos_en_base_de_datos_con_fechas) ... ok
 test_categoria_inexistente (gastos.tests.CP5_CamposInvalidos.test_categoria_inexistente) ... ok
 test_concepto_muy_largo (gastos.tests.CP5_CamposInvalidos.test_concepto_muy_largo) ... ok
@@ -60,24 +49,19 @@ test_monto_negativo (gastos.tests.CP5_CamposInvalidos.test_monto_negativo) ... o
 test_monto_texto (gastos.tests.CP5_CamposInvalidos.test_monto_texto) ... ok
 test_monto_tres_decimales (gastos.tests.CP5_CamposInvalidos.test_monto_tres_decimales) ... ok
 test_nota_muy_larga (gastos.tests.CP5_CamposInvalidos.test_nota_muy_larga) ... ok
-test_b_no_puede_consultar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_consultar_por_id) ... Not Found: 
-/gastos/1/editar/
+test_b_no_puede_consultar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_consultar_por_id) ... Not Found: /gastos/1/editar/
 Not Found: /gastos/1/eliminar/
 ok
-test_b_no_puede_eliminar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_eliminar_por_id) ... Not Found: 
-/gastos/1/eliminar/
+test_b_no_puede_eliminar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_eliminar_por_id) ... Not Found: /gastos/1/eliminar/
 ok
-test_b_no_puede_modificar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_modificar_por_id) ... Not Found: 
-/gastos/1/editar/
+test_b_no_puede_modificar_por_id (gastos.tests.CP6_DosUsuarios.test_b_no_puede_modificar_por_id) ... Not Found: /gastos/1/editar/
 ok
 test_b_no_ve_registros_de_a_en_listado (gastos.tests.CP6_DosUsuarios.test_b_no_ve_registros_de_a_en_listado) ... ok
-test_id_ajeno_y_id_inexistente_responden_igual 
-(gastos.tests.CP6_DosUsuarios.test_id_ajeno_y_id_inexistente_responden_igual) ... Not Found: /gastos/1/editar/
+test_id_ajeno_y_id_inexistente_responden_igual (gastos.tests.CP6_DosUsuarios.test_id_ajeno_y_id_inexistente_responden_igual) ... Not Found: /gastos/1/editar/
 Not Found: /gastos/999999/editar/
 ok
 test_logout_invalida_sesion_en_servidor (gastos.tests.CP7_Logout.test_logout_invalida_sesion_en_servidor) ... ok
-test_logout_por_get_no_permitido (gastos.tests.CP7_Logout.test_logout_por_get_no_permitido) ... Method Not Allowed 
-(GET): /salir/
+test_logout_por_get_no_permitido (gastos.tests.CP7_Logout.test_logout_por_get_no_permitido) ... Method Not Allowed (GET): /salir/
 ok
 test_paginas_privadas_no_se_guardan_en_cache (gastos.tests.CP7_Logout.test_paginas_privadas_no_se_guardan_en_cache)
 Tras cerrar sesión, el botón Atrás no debe mostrar datos guardados en caché. ... ok
@@ -85,18 +69,16 @@ test_reusar_cookie_anterior_es_rechazado (gastos.tests.CP7_Logout.test_reusar_co
 test_cookie_configurada (gastos.tests.CP8_SesionExpirada.test_cookie_configurada) ... ok
 test_sesion_expirada_se_rechaza (gastos.tests.CP8_SesionExpirada.test_sesion_expirada_se_rechaza) ... ok
 test_bloqueo_tras_intentos_fallidos (gastos.tests.Extra_Seguridad.test_bloqueo_tras_intentos_fallidos) ... ok
-test_csrf_obligatorio (gastos.tests.Extra_Seguridad.test_csrf_obligatorio) ... Forbidden (CSRF cookie not set.): 
-/gastos/nuevo/
+test_csrf_obligatorio (gastos.tests.Extra_Seguridad.test_csrf_obligatorio) ... Forbidden (CSRF cookie not set.): /gastos/nuevo/
 Forbidden (CSRF cookie not set.): /salir/
 ok
 test_inyeccion_sql_en_filtro_no_afecta (gastos.tests.Extra_Seguridad.test_inyeccion_sql_en_filtro_no_afecta) ... ok
 test_xss_se_muestra_como_texto (gastos.tests.Extra_Seguridad.test_xss_se_muestra_como_texto) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 4.640s
+Ran 39 tests in 4.635s
 
 OK
-Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
-
-  Applying sessions.0001_initial... OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
 System check identified no issues (0 silenced).
